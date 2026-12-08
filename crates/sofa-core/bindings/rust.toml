@@ -1,0 +1,54 @@
+# Built-in Rust binding: which commands establish each capability.
+#
+# Every command runs in the component's directory and must exit 0. A
+# capability with no entry here is unbound, and a required unbound capability
+# blocks. `junit` names a test report, relative to the project root, from
+# which the number of executed tests is read.
+#
+# Every external tool is declared with the command that prints its version
+# and the version this binding expects. "0.9" accepts any 0.9.x; "8.30.1"
+# accepts only that release. A check does not run when one of its tools is
+# missing or at another version. Changing a pin is a harness change.
+
+stack = "rust"
+
+[tool.cargo]
+version-command = ["cargo", "--version"]
+version = "1.100"
+
+[tool.rustfmt]
+version-command = ["cargo", "fmt", "--version"]
+version = "1.11"
+
+[tool.clippy]
+version-command = ["cargo", "clippy", "--version"]
+version = "0.1.100"
+
+[tool.nextest]
+version-command = ["cargo", "nextest", "--version"]
+version = "0.9"
+
+[tool.gitleaks]
+version-command = ["gitleaks", "version"]
+version = "8.30"
+
+[capability.format]
+commands = [["cargo", "fmt", "--check"]]
+tools = ["rustfmt"]
+
+[capability.secret-scan]
+commands = [["gitleaks", "dir", "--no-banner", "--redact", "."]]
+tools = ["gitleaks"]
+
+[capability.lint]
+commands = [["cargo", "clippy", "--all-targets", "--", "-D", "warnings"]]
+tools = ["cargo", "clippy"]
+
+[capability.typecheck]
+commands = [["cargo", "check", "--all-targets"]]
+tools = ["cargo"]
+
+[capability.test]
+commands = [["cargo", "nextest", "run", "--profile", "ci"], ["cargo", "test", "--doc"]]
+tools = ["cargo", "nextest"]
+junit = "target/nextest/ci/junit.xml"

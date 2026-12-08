@@ -1,0 +1,79 @@
+[workspace]
+resolver = "3"
+members = ["crates/sofa-core", "crates/sofa-cli"]
+
+[workspace.package]
+version = "0.0.1"
+edition = "2024"
+# The build toolchain is pinned in rust-toolchain.toml. This minimum stays at
+# the minor version: a verifier that bundles its own compiler of the same minor
+# release, as Kani does, refuses a package that asks for a later patch.
+rust-version = "1.100"
+license = "Apache-2.0"
+publish = false
+
+[workspace.dependencies]
+clap = {version = "4.6.10", features = ["derive"]}
+proptest = "1.12.0"
+serde = {version = "1.0.229", features = ["derive"]}
+serde_json = "1.0.154"
+sofa-core = {path = "crates/sofa-core"}
+thiserror = "2.0.21"
+toml = "1.2.3"
+
+# Lint set from guides/rust/RUST_GUIDELINES.md section 15.
+[workspace.lints.rust]
+ambiguous_negative_literals = "warn"
+missing_debug_implementations = "warn"
+missing_docs = "warn"
+redundant_imports = "warn"
+redundant_lifetimes = "warn"
+trivial_numeric_casts = "warn"
+unsafe_code = "forbid"
+unsafe_op_in_unsafe_fn = "warn"
+unused_lifetimes = "warn"
+unexpected_cfgs = {level = "warn", check-cfg = ["cfg(kani)"]}
+
+[workspace.lints.clippy]
+correctness = {level = "deny", priority = -1}
+style = {level = "warn", priority = -1}
+complexity = {level = "warn", priority = -1}
+perf = {level = "warn", priority = -1}
+suspicious = {level = "warn", priority = -1}
+# Restriction lints the guidelines name, plus the panic family (section 5.2).
+allow_attributes_without_reason = "warn"
+clone_on_ref_ptr = "warn"
+undocumented_unsafe_blocks = "warn"
+unnecessary_safety_comment = "warn"
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+indexing_slicing = "warn"
+# Pedantic lints, selected one by one (lint-pedantic-selective).
+cast_lossless = "warn"
+cast_possible_truncation = "warn"
+cast_sign_loss = "warn"
+doc_markdown = "warn"
+implicit_clone = "warn"
+manual_let_else = "warn"
+match_same_arms = "warn"
+missing_errors_doc = "warn"
+missing_panics_doc = "warn"
+must_use_candidate = "warn"
+needless_pass_by_value = "warn"
+redundant_closure_for_method_calls = "warn"
+semicolon_if_nothing_returned = "warn"
+uninlined_format_args = "warn"
+
+# The shipped binary: whole-program optimisation in one codegen unit, symbols
+# stripped. Measured on this workspace: 1.6 MB with the default profile,
+# 1.0 MB with these settings, for 4 s more build time.
+[profile.release]
+lto = "fat"
+codegen-units = 1
+strip = true
+
+# Line numbers in backtraces, no variable-level debug info. Faster builds and
+# a smaller target directory; a debugger can step but cannot inspect locals.
+[profile.dev]
+debug = "line-tables-only"

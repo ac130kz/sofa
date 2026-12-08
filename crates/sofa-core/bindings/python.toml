@@ -1,0 +1,25 @@
+# Built-in Python binding. Only the checks a disposable script needs are bound
+# so far; see the Rust binding for the format.
+
+stack = "python"
+
+# ruff is fetched by uv at the exact version named in each command.
+[tool.ruff]
+version-command = ["uv", "tool", "run", "ruff@0.17.6", "--version"]
+version = "0.17.6"
+
+[tool.gitleaks]
+version-command = ["gitleaks", "version"]
+version = "8.30"
+
+[capability.format]
+commands = [["uv", "tool", "run", "ruff@0.17.6", "format", "--check", "."]]
+tools = ["ruff"]
+
+[capability.secret-scan]
+commands = [["gitleaks", "dir", "--no-banner", "--redact", "."]]
+tools = ["gitleaks"]
+
+[capability.lint]
+commands = [["uv", "tool", "run", "ruff@0.17.6", "check", "."]]
+tools = ["ruff"]

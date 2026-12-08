@@ -1,0 +1,22 @@
+# The harness applied to itself.
+#
+# `current` is the level a component is held to today. `target` is where it is
+# going. Lowering either, or removing a component, is reported by
+# `sofa ratchet` and needs an approved change.
+
+[harness]
+version = "0.0.1"
+
+[[component]]
+name = "sofa-core"
+path = "crates/sofa-core"
+stack = "rust"
+topology = "library"
+level = { current = "A1", target = "A3" }
+
+[[component]]
+name = "sofa-cli"
+path = "crates/sofa-cli"
+stack = "rust"
+topology = "cli"
+level = { current = "A1", target = "A2" }

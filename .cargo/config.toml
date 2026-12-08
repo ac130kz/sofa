@@ -1,0 +1,5 @@
+# Supply-chain cooldown: cargo resolves only crate versions that have been
+# published for at least this long, so a freshly published malicious release
+# is not picked up on the day it appears.
+[registry]
+global-min-publish-age = "3 days"

@@ -1,0 +1,29 @@
+# Test runner configuration. nextest does not run doctests: `sofa verify` runs
+# `cargo test --doc` beside it.
+
+# An older runner stops with an error instead of silently ignoring keys it
+# does not know. The binding pins the same release line for `sofa verify`.
+nextest-version = { required = "0.9.137" }
+
+[profile.default]
+# A test that fails has failed. A retry would hide a flaky test, and mutation
+# testing needs every run to give the same answer.
+retries = 0
+# Report every failure, not only the first.
+fail-fast = false
+# Quiet on success, full output for failures, shown once at the end.
+success-output = "never"
+failure-output = "final"
+# A test still running after 60 s is killed and counts as failed.
+slow-timeout = { period = "30s", terminate-after = 2 }
+
+[profile.ci]
+retries = 0
+fail-fast = false
+success-output = "never"
+failure-output = "immediate-final"
+slow-timeout = { period = "30s", terminate-after = 2 }
+
+# The report `sofa verify` reads the executed-test count from.
+[profile.ci.junit]
+path = "junit.xml"

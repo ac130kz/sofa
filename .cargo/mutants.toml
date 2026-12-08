@@ -1,0 +1,3 @@
+# Kani proof harnesses are compiled only under `cargo kani`, so `cargo test`
+# cannot observe a mutant inside one.
+exclude_re = ["proofs::"]

@@ -12,6 +12,14 @@ specification and, where it matters, proof.
 repository itself. `init`, `adopt` and `upgrade` are not built. Rust is bound for levels A0 and
 A1 only; a capability with no binding is reported as an error, which blocks.
 
+## Direction
+
+The goal is a distributed factory and harness that works with models of all kinds: tasks with
+completion criteria bound to checks, workers that run inside a boundary they cannot cross,
+visible budgets with hard limits, and gates on the result. The gates come first, because
+everything a factory merges passes through them and they do not depend on which model did the
+work. A built-in jail for agents is planned for later.
+
 ## How it works
 
 A project declares its components in `sofa.toml`. Each has the assurance level it is held to

@@ -1,8 +1,9 @@
 # Rust Guidelines — Merged Reference
 
-A project-agnostic merge of three upstream Rust guideline collections into
-one document, organized by topic rather than by source. Every rule from every
-source is present, cited by its upstream ID so it can be traced back. Rules
+A project-agnostic merge of three upstream Rust guideline collections and one
+book into one document, organized by topic rather than by source. Every rule
+from every collection is present, cited by its upstream ID so it can be
+traced back. Rules
 added locally carry an `S-*` ID and are listed with their sources below.
 
 This file contains **no project-specific content** — it is meant to be copied
@@ -16,6 +17,7 @@ and known gaps belong in that project's `AGENTS.md`.
 | [rust-lang/api-guidelines](https://github.com/rust-lang/api-guidelines) | `97a0969cb07fe4cabb0eed8a56234053f47d83dc` | 2025-07-07 | 55 `C-*` rules, 11 categories — the official Rust API design checklist |
 | [leonardomso/rust-skills](https://github.com/leonardomso/rust-skills) | `0e94a9e517cb2539bfd30694f5d785f610c27374` | 2026-11-26 | 268 rules, 26 categories — idiomatic/fast/safe Rust for AI agents (Rust 1.100, edition 2024) |
 | [microsoft/rust-guidelines](https://github.com/microsoft/rust-guidelines) | `28f83063c12243ff21247bf19f7d746328b5c293` | 2026-11-30 | 90 `M-*` rules, 13 categories — "Pragmatic Rust Guidelines" |
+| [nnethercote/perf-book](https://github.com/nnethercote/perf-book) | `bc7cb0d1bca9561dda9effd0f3d86112eab3e948` | 2026-11-04 | The Rust Performance Book, 20 chapters. It has no rule IDs, so its points are carried as `S-*` rules that name their chapter; points the other sources cover are not repeated |
 
 Last compared with upstream on 2026-12-16; api-guidelines had no commits after
 the one listed. Statements below of the form "since Rust 1.x" come from
@@ -72,10 +74,9 @@ cited source.
 | `S-COMPILE-TIMINGS`, `S-GENERIC-INNER` | §18 | [Compile Times](https://nnethercote.github.io/perf-book/compile-times.html) |
 
 Rules whose basis is a chapter of [The Rust Performance Book](https://nnethercote.github.io/perf-book/) by
-Nicholas Nethercote and contributors were taken from commit
-`bc7cb0d1bca9561dda9effd0f3d86112eab3e948` (2026-11-04). Every chapter was
-read; points the three collections already cover were not repeated. They are
-restated here, not measured, unless the rule says otherwise.
+Nicholas Nethercote and contributors were taken from the commit listed under
+Sources. They are restated here, not measured, unless the rule says
+otherwise.
 
 **The golden rule** (from microsoft/rust-guidelines): *each item exists for a
 reason; it is the spirit that counts, not the letter.* Also

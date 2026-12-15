@@ -29,3 +29,8 @@ The MIT licence, under which all three may be used, requires this notice:
 
 Rules with an `S-*` identifier are additions made in this repository. Their sources are listed
 in the guide under "Local additions".
+
+Several of those additions restate advice from
+[The Rust Performance Book](https://github.com/nnethercote/perf-book) by Nicholas Nethercote
+and contributors, licensed MIT OR Apache-2.0. Each such rule names the chapter it draws on. The
+book's text and examples are not reproduced.

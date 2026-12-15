@@ -1,6 +1,6 @@
 # Rust Guidelines — Merged Reference
 
-A project-agnostic merge of the three upstream Rust guideline collections into
+A project-agnostic merge of three upstream Rust guideline collections into
 one document, organized by topic rather than by source. Every rule from every
 source is present, cited by its upstream ID so it can be traced back. Rules
 added locally carry an `S-*` ID and are listed with their sources below.
@@ -14,8 +14,13 @@ and known gaps belong in that project's `AGENTS.md`.
 | Source | Commit | Date | Scope |
 |---|---|---|---|
 | [rust-lang/api-guidelines](https://github.com/rust-lang/api-guidelines) | `97a0969cb07fe4cabb0eed8a56234053f47d83dc` | 2025-07-07 | 55 `C-*` rules, 11 categories — the official Rust API design checklist |
-| [leonardomso/rust-skills](https://github.com/leonardomso/rust-skills) | `fd2a861ab0406a4ac536a55274d14ea6fd1ca9c9` | 2026-06-14 | 265 rules, 26 categories — idiomatic/fast/safe Rust for AI agents (Rust 1.96, edition 2024) |
-| [microsoft/rust-guidelines](https://github.com/microsoft/rust-guidelines) | `95ac4c828fb8034853f332c729207a9fe5ab9cdc` | 2026-06-24 | 78 `M-*` rules, 13 categories — "Pragmatic Rust Guidelines" |
+| [leonardomso/rust-skills](https://github.com/leonardomso/rust-skills) | `0e94a9e517cb2539bfd30694f5d785f610c27374` | 2026-11-26 | 268 rules, 26 categories — idiomatic/fast/safe Rust for AI agents (Rust 1.100, edition 2024) |
+| [microsoft/rust-guidelines](https://github.com/microsoft/rust-guidelines) | `28f83063c12243ff21247bf19f7d746328b5c293` | 2026-11-30 | 90 `M-*` rules, 13 categories — "Pragmatic Rust Guidelines" |
+
+Last compared with upstream on 2026-12-16; api-guidelines had no commits after
+the one listed. Statements below of the form "since Rust 1.x" come from
+rust-skills. Those marked *checked* were compiled on Rust 1.100.1 when they
+were added here.
 
 Rule-ID conventions used throughout: `C-*` = api-guidelines,
 `M-*` = microsoft/rust-guidelines, `lowercase-hyphenated` = rust-skills,
@@ -39,7 +44,7 @@ cited source.
 | `S-PROFILE-TOOLS`, `S-PROFILE-DEBUG-INFO` | §14 | [The Rust Performance Book: Profiling](https://nnethercote.github.io/perf-book/profiling.html); [pprof-rs](https://github.com/tikv/pprof-rs) |
 | `S-BENCH-VALID` | §14 | [The Rust Performance Book: Benchmarking](https://nnethercote.github.io/perf-book/benchmarking.html); Mytkowicz et al., *Producing Wrong Data Without Doing Anything Obviously Wrong*, ASPLOS 2009 |
 | `S-LTO-BY-SIZE`, `S-STRIP-RELEASE` | §14 | Measured |
-| `S-DEV-DEBUG` | §14 | Cargo profile documentation; build-time benefit not measured |
+| `S-DEV-DEBUG` | §14 | Cargo profile documentation; the Performance Book's build configuration chapter reports dev builds up to 20–40% faster with debug info off, and most of that with line tables only. Not measured here |
 | `S-LINT-PANIC-FAMILY` | §15 | Clippy restriction lints enforcing §5.2 |
 | `S-NEXTEST`, `S-NO-RETRIES`, `S-QUIET-SUCCESS` | §16 | [cargo-nextest](https://nexte.st/) configuration |
 | `S-TESTS-EXECUTED` | §16 | Measured: a test command can exit 0 having run nothing |
@@ -48,6 +53,29 @@ cited source.
 | `S-TOOLCHAIN-PIN`, `S-MSRV-VERIFIERS` | §18 | rustup toolchain files; measured against Kani |
 | `S-PUBLISH-AGE`, `S-LOCKFILE` | §18 | Cargo registry configuration; measured |
 | `S-TOOL-PINS` | §18 | Design choice |
+| `S-ALLOC-MEASURE`, `S-ALLOC-REGRESSION`, `S-COW-MIXED`, `S-RC-SHARED` | §8.1 | [Heap Allocations](https://nnethercote.github.io/perf-book/heap-allocations.html) |
+| `S-TYPE-SIZE` | §8.1 | [Type Sizes](https://nnethercote.github.io/perf-book/type-sizes.html) |
+| `S-VEC-OPS` | §8.2 | [Standard Library Types](https://nnethercote.github.io/perf-book/standard-library-types.html) |
+| `S-HASHER-MEASURED` | §8.2 | [Hashing](https://nnethercote.github.io/perf-book/hashing.html); the figures are rustc's own |
+| `S-LOCK-STD-FIRST` | §9.1 | [Standard Library Types](https://nnethercote.github.io/perf-book/standard-library-types.html) |
+| `S-WRAPPER-GROUP` | §9.1 | [Wrapper Types](https://nnethercote.github.io/perf-book/wrapper-types.html) |
+| `S-LOG-COST` | §13 | [Logging and Debugging](https://nnethercote.github.io/perf-book/logging-and-debugging.html) |
+| `S-PERF-ORDER`, `S-PERF-COMMENT` | §14 | [General Tips](https://nnethercote.github.io/perf-book/general-tips.html) |
+| `S-BUILD-MEASURED`, `S-PANIC-ABORT`, `S-OPT-SIZE`, `S-CUSTOM-PROFILE`, `S-FAST-LINKER`, `S-ALLOCATOR-MEASURED`, `S-PGO-TOOLING` | §14 | [Build Configuration](https://nnethercote.github.io/perf-book/build-configuration.html) |
+| `S-INLINE-MEASURED` | §14 | [Inlining](https://nnethercote.github.io/perf-book/inlining.html) |
+| `S-ASM-CHECK` | §14 | [Machine Code](https://nnethercote.github.io/perf-book/machine-code.html) |
+| `S-BOUNDS-SAFE` | §14 | [Bounds Checks](https://nnethercote.github.io/perf-book/bounds-checks.html) |
+| `S-ITER-ALLOC` | §14 | [Iterators](https://nnethercote.github.io/perf-book/iterators.html) |
+| `S-LAZY-FALLBACK` | §14 | [Standard Library Types](https://nnethercote.github.io/perf-book/standard-library-types.html) |
+| `S-IO-FLUSH`, `S-IO-LOCK`, `S-LINES-REUSE` | §14 | [I/O](https://nnethercote.github.io/perf-book/io.html); [Heap Allocations](https://nnethercote.github.io/perf-book/heap-allocations.html) |
+| `S-CLIPPY-PERF`, `S-DISALLOWED-TYPES` | §15 | [Linting](https://nnethercote.github.io/perf-book/linting.html) |
+| `S-COMPILE-TIMINGS`, `S-GENERIC-INNER` | §18 | [Compile Times](https://nnethercote.github.io/perf-book/compile-times.html) |
+
+Rules whose basis is a chapter of [The Rust Performance Book](https://nnethercote.github.io/perf-book/) by
+Nicholas Nethercote and contributors were taken from commit
+`bc7cb0d1bca9561dda9effd0f3d86112eab3e948` (2026-11-04). Every chapter was
+read; points the three collections already cover were not repeated. They are
+restated here, not measured, unless the rule says otherwise.
 
 **The golden rule** (from microsoft/rust-guidelines): *each item exists for a
 reason; it is the spirit that counts, not the letter.* Also
@@ -89,7 +117,7 @@ supplement, not replace, them.
   `name-crate-no-rs`) — every crate is Rust; it serves no purpose to say so.
 - **Names of items are short** (`M-SHORT-NAMES`) — avoid compounding more than
   ~2 words; don't bake module or crate information into a name prefix.
-- **Names are free of weasel words** (`M-WEASEL-WORDS`) — avoid `Service`,
+- **Names are free of weasel words** (`M-WEASEL-WORDS`, `name-weasel-words`) — avoid `Service`,
   `Manager`, `Factory` as a type's whole identity.
 - **Names use a consistent word order** (`C-WORD-ORDER`) — `std`'s error types
   use verb-object-error (`JoinPathsError`, `ParseBoolError`,
@@ -139,7 +167,8 @@ supplement, not replace, them.
 ### 1.3 Iterators
 
 - **Collection iterator methods are `iter`/`iter_mut`/`into_iter`** (`C-ITER`,
-  `name-iter-convention`, `name-iter-method`), per RFC 199:
+  `name-iter-method`), per RFC 199, with `IntoIterator` implemented for the
+  owned type, `&` and `&mut`:
   ```rust
   fn iter(&self) -> Iter             // Iterator<Item = &U>
   fn iter_mut(&mut self) -> IterMut  // Iterator<Item = &mut U>
@@ -164,30 +193,42 @@ supplement, not replace, them.
 
 ## 2. Ownership and borrowing
 
-- **Prefer borrowing over cloning** (`own-borrow-over-clone`,
-  `anti-clone-excessive`) — `&T` wherever the callee doesn't need ownership.
+- **Prefer borrowing over cloning** (`own-borrow-over-clone`) — `&T` wherever
+  the callee doesn't need ownership; clone to store, to send across threads
+  or to share. Not every clone is costly: `Arc::clone` bumps a count and
+  `Copy` types are copied bitwise.
 - **Accept the widest useful borrow**: `&[T]` not `&Vec<T>`, `&str` not
-  `&String` (`own-slice-over-vec`, `anti-vec-for-slice`, `anti-string-for-str`).
+  `&String`, `&Path` not `&PathBuf` (`own-slice-over-vec`). `&Path` does not
+  accept a `&str`; `impl AsRef<Path>` does.
 - **Caller decides where to copy and place data** (`C-CALLER-CONTROL`): if a
   function needs ownership, take it by value rather than borrowing and cloning
   internally; if it doesn't, borrow rather than taking ownership and dropping.
   Don't use a `Copy` bound as a way of *signalling* that copies are cheap —
   bound on it only when actually needed.
 - **Shared ownership**: `Arc<T>` across threads (`own-arc-shared`), `Rc<T>`
-  single-threaded (`own-rc-single-thread`).
+  single-threaded (`own-rc-single-thread`). `Arc` shares the handle only:
+  `Arc<T>` is `Send` and `Sync` just when `T` is, so `Arc<RefCell<T>>` still
+  cannot cross threads. Start with plain ownership and add `Rc` when a second
+  owner appears; an `Rc` field makes a library type `!Send`.
 - **Interior mutability**: `Mutex<T>` across threads (`own-mutex-interior`),
   `RwLock<T>` when reads greatly outnumber writes (`own-rwlock-readers`),
-  `RefCell<T>` single-threaded (`own-refcell-interior`).
+  `RefCell<T>` single-threaded (`own-refcell-interior`). `std::sync::RwLock`
+  promises no priority between readers and writers; it depends on the
+  platform. `RwLockWriteGuard::downgrade` (since Rust 1.92, *checked*) turns
+  a write guard into a read guard with no gap for another writer.
 - **`Cow<'a, T>` for conditional ownership** (`own-cow-conditional`) — borrow in
-  the common case, clone only when mutation is needed.
+  the common case, clone only when mutation is needed. `to_mut` keeps the
+  `Cow` and clones once if it was borrowed; `into_owned` consumes it. `Cow`
+  saves the allocation only on the path that leaves the data unchanged.
 - **`Copy` for small simple types** (`own-copy-small`); **move large types**
   rather than copying, `Box` them if moves get expensive (`own-move-large`);
   reserve explicit `Clone` for types where copying has real cost
   (`own-clone-explicit`).
 - **Rely on lifetime elision**; add explicit lifetimes only when required
   (`own-lifetime-elision`).
-- **Prefer iterators over manual indexing** (`perf-iter-over-index`,
-  `anti-index-over-iter`).
+- **Prefer iterators over manual indexing** (`perf-iter-over-index`) —
+  `for x in &v`, `zip`, `first()`, `last()`; `enumerate()` when the index is
+  needed beside the item.
 
 ---
 
@@ -208,7 +249,7 @@ supplement, not replace, them.
   Never swap `Display`/`Debug` roles — `Display` is user-facing, `Debug` is
   diagnostic (`type-display-vs-debug`).
 - **Types are `Send` and `Sync` where possible** (`C-SEND-SYNC`,
-  `M-TYPES-SEND`) — needed for Tokio and behind runtime abstractions. These are
+  `M-TYPES-SEND`, `api-types-send`) — needed for Tokio and behind runtime abstractions. These are
   auto-derived; when a type manipulates raw pointers, verify its `Send`/`Sync`
   status actually reflects its thread safety, and lock it in with a test:
   ```rust
@@ -255,9 +296,13 @@ supplement, not replace, them.
   (`C-CONV-TRAITS`, `M-IMPL-ASREF`, `api-impl-asref`) or **`impl AsMut<T>`**
   (`conv-asmut-mutable`) so callers can pass their own types.
 - **Accept `impl RangeBounds<>`** where a range is meaningful
-  (`M-IMPL-RANGEBOUNDS`).
-- **Accept `impl 'IO'` ("sans IO")** where feasible (`M-IMPL-IO`) — untangles
-  business logic from I/O and gives N×M composability.
+  (`M-IMPL-RANGEBOUNDS`, `api-impl-rangebounds`) — it takes every range form,
+  as `Vec::drain` does, where two loose integers hide which end is inclusive.
+- **Accept `impl 'IO'` ("sans IO")** where feasible (`M-IMPL-IO`,
+  `api-sans-io`) — untangles business logic from I/O and gives N×M
+  composability. This is for one-shot I/O; a type doing continuous,
+  runtime-specific I/O dispatches through a runtime enum instead
+  (`M-MOCKABLE-SYSCALLS`).
 - **Generic reader/writer functions take `R: Read`/`W: Write` by value**
   (`C-RW-VALUE`) — `std` blanket-impls `Read for &mut R` and `Write for &mut W`,
   so by-value is strictly more flexible: a caller who needs the reader
@@ -269,26 +314,32 @@ supplement, not replace, them.
   `type-newtype-ids`) — `struct Miles(f64)` vs `struct Kilometers(f64)` makes
   a unit mix-up a compile error rather than a Mars Climate Orbiter.
 - **Arguments convey meaning through types, not `bool`/`Option`**
-  (`C-CUSTOM-TYPE`, `type-no-stringly`, `anti-stringly-typed`) —
+  (`C-CUSTOM-TYPE`, `type-no-stringly`) —
   `Widget::new(Small, Round)` over `Widget::new(true, false)`. Custom types also
-  leave room to add an `ExtraLarge` variant later.
+  leave room to add an `ExtraLarge` variant later. Model a fixed set of
+  values as an enum, and parse a string once, at the boundary.
 - **Newtypes guard their invariants** (`M-STRONG-TYPES-GUARD`,
-  `type-newtype-validated`); **use the proper type family** for the job
-  (`M-STRONG-TYPES`).
+  `type-newtype-validated`) — including on the way in from serialized data:
+  `#[serde(try_from = "String")]` reuses the one validating constructor;
+  **use the proper type family** for the job (`M-STRONG-TYPES`).
 - **Parse, don't validate** (`api-parse-dont-validate`) — convert to a type
   that makes invalid states unrepresentable at the boundary, rather than
   re-validating a loosely-typed value at every use.
 - **Enums for mutually exclusive states** (`type-enum-states`); `Option<T>` for
   maybe-absent values (`type-option-nullable`); `Result<T, E>` for fallible
   operations (`type-result-fallible`); `!` for functions that never return
-  (`type-never-diverge`).
+  (`type-never-diverge`). Since Rust 1.100 (*checked*) `!` is also usable as
+  a type argument and `std::convert::Infallible` is an alias for it, so a
+  `Result<T, !>` can be destructured with no `Err` arm.
 - **Flag sets use `bitflags`, not enums** (`C-BITFLAG`) — an `enum` expresses
   "exactly one of these"; a set of independent flags is a different shape and
   the `bitflags` crate models it type-safely. Custom enum discriminants remain
   useful for wire-compatible integer serialization.
 - **`PhantomData` to express type relationships** with no runtime cost
   (`type-phantom-marker`); **`#[repr(transparent)]`** for newtypes crossing FFI
-  (`type-repr-transparent`).
+  (`type-repr-transparent`) — the other fields must be zero-sized with
+  alignment 1, and since Rust 1.98 a `repr(C)`, private-field or
+  `#[non_exhaustive]` type no longer counts as such.
 - **Add trait bounds only where needed**, preferring `where` clauses for
   readability (`type-generic-bounds`).
 
@@ -361,16 +412,20 @@ supplement, not replace, them.
   caller-owned buffer (`Read::read(&mut self, buf: &mut [u8])`).
 - **Avoid smart pointers and wrappers in APIs** (`M-AVOID-WRAPPERS`) and
   **don't let abstractions visibly nest** (`M-SIMPLE-ABSTRACTIONS`).
-- **Don't leak external types** through your public API (`M-DONT-LEAK-TYPES`);
-  **items come from their original crate** (`M-FOREIGN-REEXPORTS`); **don't glob
-  re-export** (`M-NO-GLOB-REEXPORTS`) — use targeted `pub use`
-  (`proj-pub-use-reexport`).
+- **Don't leak external types** through your public API (`M-DONT-LEAK-TYPES`,
+  `api-dont-leak-types`) — only `std` types carry a permanent stability
+  promise; a third-party type is acceptable behind an opt-in feature or when
+  it is the ecosystem's shared vocabulary; **items come from their original
+  crate** (`M-FOREIGN-REEXPORTS`); **don't glob re-export**
+  (`M-NO-GLOB-REEXPORTS`, `api-no-glob-reexports`) — use targeted `pub use`
+  (`proj-pub-use-reexport`), since a glob publishes whatever the module gains
+  later.
 - **Don't define preludes** (`M-NO-PRELUDE`) — though `proj-prelude-module`
   allows one for genuinely large crates.
 - **Items are only visible through one path** (`M-SINGLE-ITEM-PATH`).
 - **Services are `Clone`** (`M-SERVICES-CLONE`) — typically cheap `Arc`-backed
   clones, so shared services compose.
-- **Avoid statics** (`M-AVOID-STATICS`) — thread state through construction so
+- **Avoid statics** (`M-AVOID-STATICS`, `api-avoid-statics`) — thread state through construction so
   it stays consistent across crate versions and substitutable in tests.
 - **Native escape hatches** (`M-ESCAPE-HATCHES`) — expose the underlying
   primitive for use cases your abstraction doesn't yet cover.
@@ -388,9 +443,11 @@ supplement, not replace, them.
   inline layout, inference, and precise types; they cost code size (monomorphization),
   homogeneity, and signature verbosity.
 - **Prefer types over generics, generics over `dyn` traits** (`M-DI-HIERARCHY`)
-  — and choose deliberately (`trait-dyn-vs-generic`); don't over-abstract with
-  excessive generics (`anti-over-abstraction`) or reach for `Box<dyn Trait>`
-  where `impl Trait` suffices (`anti-type-erasure`).
+  — default to generics and `impl Trait`; use `dyn Trait` for mixed types
+  in one collection, a choice made at runtime, or plug-ins; use an `enum`
+  when the set of types is closed (`trait-dyn-vs-generic`). Start concrete
+  and add a generic or a trait when a second real use appears
+  (`anti-over-abstraction`).
 
 ### 3.7 Future-proofing
 
@@ -438,12 +495,16 @@ supplement, not replace, them.
   }
   ```
   Trait objects buy heterogeneity and smaller code; they cost generic methods,
-  add vtable indirection, and forbid `Self`.
+  add vtable indirection, and forbid `Self`. The Rust Reference now calls
+  this property *dyn compatibility*. A method that is an `async fn` or
+  returns `impl Trait` also breaks it, as does `Sized` as a supertrait.
 - **Associated type vs. generic parameter** (`trait-associated-type-vs-generic`)
   — associated type when each impl has exactly one output type; generic
   parameter when one type implements the trait for many inputs.
 - **Blanket impls** (`impl<T: Bound> Trait for T`) to give behavior to every
-  type meeting a bound (`trait-blanket-impl`).
+  type meeting a bound (`trait-blanket-impl`). Adding one to an existing
+  public trait is a breaking change, because it can overlap impls written
+  downstream; ship it with the trait's first release.
 - **Respect the orphan rule**; newtype a foreign type to implement a foreign
   trait on it (`trait-coherence-newtype`).
 - **Define traits as a few required methods plus defaulted ones**
@@ -500,14 +561,16 @@ supplement, not replace, them.
 - **Add context** with `.context()`/`.with_context()` (`err-context-chain`);
   **preserve source chains** with `#[source]`/`source()` (`err-source-chain`).
 - **Return `Result`, don't panic, for recoverable errors**
-  (`err-result-over-panic`, `anti-panic-expected`).
-- **Avoid `unwrap()` in production** (`err-no-unwrap-prod`,
-  `anti-unwrap-abuse`); **`expect()` only for bug-indicating invariants**, with
-  a message explaining why it can't fire (`err-expect-bugs-only`,
-  `anti-expect-lazy`).
-- **Never silently ignore an error** (`anti-empty-catch`).
-- **Document error conditions** in an `# Errors` section (`err-doc-errors`,
-  `doc-errors-section`, `C-FAILURE`).
+  (`err-result-over-panic`).
+- **Avoid `unwrap()` in production** (`err-no-unwrap-prod`); **`expect()`
+  only for bug-indicating invariants**, with a message explaining why it
+  can't fire (`err-expect-bugs-only`). User input, I/O, network and database
+  failures are returned, not expected. `unwrap()` is acceptable in tests and
+  on input known valid at compile time, such as a literal regex.
+- **Never silently ignore an error** (`anti-empty-catch`) — handle it,
+  propagate it or log it; an intentional discard is explicit and commented.
+- **Document error conditions** in an `# Errors` section
+  (`doc-errors-section`, `C-FAILURE`).
 
 ### 5.3 Panics
 
@@ -518,7 +581,8 @@ supplement, not replace, them.
   contract violations and broken invariants panic; inherently fallible
   operations (parsing, I/O) return `Result`.
 - **Custom panics have a helpful message** (`M-PANIC-MESSAGE`) stating what
-  went wrong, including the relevant values.
+  went wrong, including the relevant values. `expect("reason")` over
+  `unwrap()`, so the message says why the value had to be there.
 - **Panic continuation is a last resort** (`M-PANIC-CONTINUATION`) — library
   code shouldn't `catch_unwind` and carry on; a server may use it per-request
   but should still restart after a handler panic.
@@ -568,17 +632,21 @@ supplement, not replace, them.
   lifetimes. Novel abstractions must be minimal, testable, hardened against
   adversarial code, documented, and pass Miri; performance uses require
   benchmarks, reasoning, and Miri.
-- **All code must be sound** (`M-UNSOUND`) — seemingly-safe code that can
+- **All code must be sound** (`M-UNSOUND`, `unsafe-sound-abstractions`) — seemingly-safe code that can
   produce UB is *never permissible*, no exceptions. If you can't safely
   encapsulate it, expose an `unsafe fn` with documented obligations instead.
-- **`unsafe` implies undefined behavior** (`M-UNSAFE-IMPLIES-UB`) — mark
-  functions/traits `unsafe` only when misuse risks UB, not merely because
-  they're dangerous in some other sense.
+- **`unsafe` implies undefined behavior** (`M-UNSAFE-IMPLIES-UB`,
+  `unsafe-sound-abstractions`) — mark functions/traits `unsafe` only when
+  misuse risks UB, not merely because they're dangerous in some other sense.
+  Soundness is judged at the module boundary: a safe method may rely on an
+  invariant its module's constructor establishes, if the field is private.
 - **`// SAFETY:` on every `unsafe` block, `# Safety` on every `unsafe fn`**
   (`unsafe-safety-comment`, `doc-safety-section`, `C-FAILURE`) — the `# Safety`
   section explains every invariant the caller must uphold.
 - **Keep `unsafe` blocks minimal** (`unsafe-minimize-scope`) — mark only the
-  operation requiring unsafety.
+  operation requiring unsafety. In the 2024 edition each unsafe operation
+  inside an `unsafe fn` needs its own block; the `unsafe_op_in_unsafe_fn`
+  lint warns by default there.
 - **Rust 2024 forms**: `unsafe extern { }` blocks with each item annotated
   `safe`/`unsafe` (`unsafe-extern-block`); `#[unsafe(no_mangle)]`,
   `#[unsafe(export_name = ...)]`, `#[unsafe(link_section = ...)]`
@@ -649,10 +717,17 @@ supplement, not replace, them.
   `mem-boxed-slice`) — when frequently instantiated, never resized, and not
   user-visible, the capacity field and slack buy nothing.
 - **`shrink_to_fit()` after building** large, long-lived collections whose exact
-  size wasn't known up front (`M-SHRINK-TO-FIT`).
+  size wasn't known up front (`M-SHRINK-TO-FIT`, `mem-shrink-to-fit`) —
+  once, at the end, since it may reallocate.
+- **A per-collection allocator through the `Allocator` trait**
+  (`mem-allocator-api`) — `Vec::new_in` and `Box::new_in` are stable since
+  Rust 1.100 (*checked*), so one collection can use an arena or a counting
+  allocator without replacing the global one. The allocator is part of the
+  type: a function taking `Vec<T>` accepts only the global one. Implementing
+  the trait is `unsafe` and hard; wrap `Global` or `System` where possible.
 - **Avoid `format!()`** where a literal works (`mem-avoid-format`) or where you
-  can `write!()` into an existing buffer (`mem-write-over-format`); never in a
-  hot path (`anti-format-hot-path`).
+  can `write!()` into an existing buffer (`mem-write-over-format`), above all
+  in loops and hot paths.
 - **Right-sized integers** (`mem-smaller-integers`); **box large enum variants**
   so the enum isn't sized by its largest case (`mem-box-large-variant`);
   **static assertions to guard type size** (`mem-assert-type-size`).
@@ -661,9 +736,39 @@ supplement, not replace, them.
   **`ThinVec<T>`** for minimal-overhead nullable collections (`mem-thinvec`),
   **compact string types** for memory-constrained storage (`mem-compact-string`).
 - **Know and control drop order** (`mem-drop-order`) — struct fields drop
-  top-to-bottom, locals in reverse declaration order.
+  top-to-bottom, locals in reverse declaration order. `std::mem::DropGuard`
+  (since Rust 1.100, *checked*) runs a closure on a value when dropped,
+  including during unwinding, without a new type; `dismiss` returns the value
+  and skips the closure.
 - **Avoid needless indirection in hot type hierarchies** (`M-AVOID-INDIRECTION`)
   — lift cacheable fields up for better cache utilization.
+- **Find the allocation sites before changing types** (`S-ALLOC-MEASURE`,
+  refines `mem-with-capacity`, `mem-smallvec`) — when `malloc` and `free` are
+  hot in a CPU profile, DHAT names the sites and their rates. At a hot site,
+  record the length distribution first: many short collections and a few long
+  ones want different fixes. `SmallVec` lowers the allocation rate but is not
+  guaranteed faster: every operation checks where the elements live, and with
+  a large `N` or `T` the value is bigger than a `Vec` and slower to move.
+- **Guard a hot path's allocations with a test** (`S-ALLOC-REGRESSION`) —
+  `dhat-rs` heap usage testing asserts how many blocks and bytes a piece of
+  code allocates, so an added allocation fails a test, not a later profile.
+- **`Cow<'static, str>` for a collection that mixes literals and built
+  strings** (`S-COW-MIXED`, extends `own-cow-conditional`) — a `Vec<String>`
+  of messages allocates for every literal pushed into it. The same holds for
+  `&[T]`/`Vec<T>` and `&Path`/`PathBuf`.
+- **`Rc`/`Arc` only for values that are shared** (`S-RC-SHARED`) — for a
+  value that rarely has a second owner they add a heap allocation it would
+  not otherwise need. `Rc::make_mut` and `Arc::make_mut` give clone-on-write:
+  they clone only when another owner exists.
+- **Know a hot type's size and layout** (`S-TYPE-SIZE`, extends
+  `mem-assert-type-size`, `mem-box-large-variant`) — a value over 128 bytes
+  is copied with a `memcpy` call, not inline code; if `memcpy` is hot, DHAT's
+  copy profiling names the types. `-Zprint-type-sizes` on nightly, or
+  `top-type-sizes`, prints every field, variant and padding byte. Boxing an
+  outsized variant pays when that variant is rare. Put the size assertion
+  under `#[cfg(target_arch = "...")]`, because sizes differ by platform. Do
+  not reorder fields by hand: the compiler already does, except under
+  `#[repr(C)]`.
 
 ### 8.2 Collections
 
@@ -674,7 +779,9 @@ supplement, not replace, them.
 - **Sets** for membership/dedup, not linear `Vec::contains`
   (`coll-set-membership`).
 - **`BinaryHeap`** for priority queues / repeated max-extraction
-  (`coll-binaryheap`).
+  (`coll-binaryheap`). A heap, `sort`, `BTreeMap` and `Iterator::max` assume
+  `Ord`, `PartialOrd` and `Eq` agree: derive them together, or write
+  `PartialOrd` as `Some(self.cmp(other))`.
 - **Fast hashers** (`foldhash`, `ahash`, `FxHashMap`) for trusted internal keys
   where DoS resistance isn't needed (`M-FAST-HASHER`, `perf-ahash`) — never for
   maps keyed by untrusted input.
@@ -682,6 +789,17 @@ supplement, not replace, them.
   batch insertion (`perf-extend-batch`); **`drain()`** to reuse allocations
   (`perf-drain-reuse`); **`collect_into`** to reuse a container
   (`perf-collect-into`).
+- **Pick the `Vec` operation by its cost** (`S-VEC-OPS`) — `swap_remove` is
+  O(1) where order does not matter, against O(n) for `remove`; `retain`
+  removes many elements in one pass, and exists on `String`, `HashMap` and
+  `HashSet` too; `vec![0; n]` is the way to get a zero-filled vector, as fast
+  as or faster than `resize`, `extend` or anything `unsafe`.
+- **Change the hasher only when hashing is hot, and try more than one**
+  (`S-HASHER-MEASURED`, refines `M-FAST-HASHER`, `perf-ahash`) — the default
+  is slow for short keys such as integers, and the alternatives differ by
+  workload: in rustc, moving from `fnv` to `fxhash` gained up to 6%, moving on
+  to `ahash` lost 1–4%, and returning to the default lost 4–84%. Keys that
+  are already random integers need no hashing at all (`nohash_hasher`).
 
 ---
 
@@ -698,9 +816,20 @@ supplement, not replace, them.
 - **Weakest correct atomic `Ordering`** for every atomic operation
   (`conc-atomic-ordering`) — not a reflexive `SeqCst`. Watch for false sharing
   on counters many threads touch in a tight loop; prefer per-thread
-  accumulation or cache-line padding.
+  accumulation or cache-line padding. `update` and `try_update` on the
+  atomic types (since Rust 1.95, *checked*) run a closure in a
+  compare-exchange loop; `fetch_update` is deprecated since 1.99.
 - **`thread_local!` with `Cell`/`RefCell`** over `static mut`
   (`conc-thread-local`).
+- **Measure before replacing the standard locks** (`S-LOCK-STD-FIRST`) —
+  `parking_lot`'s `Mutex`, `RwLock`, `Condvar` and `Once` used to be reliably
+  smaller and faster than the standard library's. The standard ones have
+  improved greatly on some platforms, and the two APIs are similar but not
+  identical.
+- **Values locked together live under one lock** (`S-WRAPPER-GROUP`) —
+  `Arc<Mutex<(A, B)>>` over two `Arc<Mutex<_>>` fields when the two are
+  normally used together; the same for `RefCell`. Each wrapper costs on every
+  access. Whether it helps depends on the access pattern.
 - **Shared-memory concurrency is checked by a tool built for it**
   (`S-CONCURRENCY-CHECKED`, extends `test-loom-concurrency`) — `loom`
   explores every interleaving of a small test under the C11 memory model;
@@ -731,12 +860,25 @@ supplement, not replace, them.
   lock-free channels usable from both sides where a profile shows the channel
   is the bottleneck. Measure before choosing it, and hold any lock-free
   component to `S-CONCURRENCY-CHECKED`.
-- **Never hold `Mutex`/`RwLock` across `.await`** (`async-no-lock-await`,
-  `anti-lock-across-await`) — clone the data (or an `Arc`) out first
-  (`async-clone-before-await`).
-- **Long-running tasks have yield points** (`M-YIELD-POINTS`) —
+- **Never hold `Mutex`/`RwLock` across `.await`** (`async-no-lock-await`) —
+  take what you need, drop the guard, do the async work, then lock briefly to
+  write back. A `std::sync` guard is also `!Send`, so the future cannot be
+  spawned on a multi-threaded runtime. Use `std::sync::Mutex` for work that
+  does not span an await; `tokio::sync::Mutex` only when the lock must, which
+  usually signals a design to revisit.
+- **Clone the `Arc` handle, not its contents** (`async-clone-before-await`) —
+  a spawned task must own what it uses, and `Arc::clone` gives it that for
+  the cost of a count. An owned `Arc<T>` already lives across every await, so
+  copying the data out first only adds work. Whether a future is `Send`
+  depends on what it holds across an await, not on cloning: a cloned `Rc` is
+  still `!Send`. Copy the contents only when a snapshot is what you want.
+  *This reverses the earlier upstream advice, which this guide had repeated.*
+- **Long-running tasks have yield points** (`M-YIELD-POINTS`,
+  `async-yield-points`) —
   `yield_now().await`, targeting ~10–100µs of CPU-bound work between yields.
-- **Hot `async fn`s reduce future size** (`M-ASYNC-STACK-SIZE`) — track future
+  Work that takes milliseconds goes to a blocking thread instead.
+- **Hot `async fn`s reduce future size** (`M-ASYNC-STACK-SIZE`,
+  `async-future-size`) — track future
   sizes, shrink types held across `.await`, consider returning `impl Future`
   so large arguments don't inflate the state machine.
 - **Channels by shape**: bounded `mpsc` for backpressured queues
@@ -750,7 +892,13 @@ supplement, not replace, them.
   for dynamic task collections (`async-joinset-structured`);
   `CancellationToken` for graceful shutdown (`async-cancellation-token`).
 - **Native `async fn` in traits** (stable 1.75) over the `async_trait` macro
-  (`async-fn-in-trait`); **functions are `async` rather than returning a
+  (`async-fn-in-trait`), with two limits. Such a trait is not dyn-compatible:
+  for `dyn Trait` keep `#[async_trait]` or write a boxed-future adapter
+  trait. Its futures are not known to be `Send`: write the method as
+  `-> impl Future<Output = T> + Send`, or use `trait-variant` to generate a
+  `Send` variant. `trait-variant` does not make a trait dyn-compatible;
+  *upstream said it did, and has corrected that.* **Functions are `async`
+  rather than returning a
   `Future`** (`M-ASYNC-FN`); **`AsyncFn`/`AsyncFnMut`/`AsyncFnOnce` bounds**
   over `F: Fn() -> Fut, Fut: Future` (`async-async-fn-bounds`).
 - **`tokio::fs`, not `std::fs`, in async code** (`async-tokio-fs`); **configure
@@ -777,9 +925,11 @@ supplement, not replace, them.
   (`num-cast-try-from`).
 - **Handle overflow explicitly**: `checked_`/`saturating_`/`wrapping_`/
   `overflowing_` (`num-overflow-explicit`); bound with `clamp`/saturating
-  arithmetic (`num-saturating-clamp`).
+  arithmetic (`num-saturating-clamp`). `clamp` panics when `min > max`, in
+  release builds too, and the float versions panic when a bound is `NaN`
+  (*checked*): validate bounds that come from input.
 - **`NonZero*`** to forbid zero and unlock the niche optimization
-  (`num-nonzero`).
+  (`num-nonzero`); `NonZero<T>` is the generic form.
 - **Never compare floats with `==`** — use a tolerance, `total_cmp` for
   ordering (`num-float-compare`).
 
@@ -794,7 +944,9 @@ supplement, not replace, them.
 ### 10.3 Closures
 
 - **Capture only what you use** — lean on edition-2021 disjoint captures
-  (`closure-disjoint-capture`).
+  (`closure-disjoint-capture`). A `move` closure is disjoint too; it takes
+  the whole variable only when it uses it whole or reaches it through a
+  reference.
 - **Least restrictive `Fn` bound** a callback needs, `FnOnce` ⊇ `FnMut` ⊇ `Fn`
   (`closure-fn-trait-bounds`).
 - **Return `impl Fn`/`FnMut`/`FnOnce`**, not `Box<dyn Fn>`
@@ -807,7 +959,9 @@ supplement, not replace, them.
 
 - **`let ... else`** for early-return extraction (`pat-let-else`);
   **`matches!()`** for boolean pattern tests (`pat-matches-macro`); **`if let`
-  chains** to combine bindings and conditions (`pat-if-let-chains`); **`@`
+  chains** to combine bindings and conditions (`pat-if-let-chains`), also as
+  a `match` arm guard since Rust 1.95 (*checked*), where it does not count
+  toward exhaustiveness; **`@`
   bindings** to capture while matching (`pat-at-bindings`).
 - **Match owned enums exhaustively** — avoid a catch-all `_` that hides new
   variants (`pat-exhaustive-enum`).
@@ -879,13 +1033,23 @@ supplement, not replace, them.
   import path (`macro-export-crate-path`); hide helpers behind
   `#[doc(hidden)] pub mod __private` (`macro-private-helpers`,
   `M-MACRO-HELPERS`); capture with precise fragment specifiers, not raw `:tt`
-  (`macro-fragment-specifiers`); macros assume the main crate unless designed
-  otherwise (`M-MACRO-MAIN-CRATE`).
+  (`macro-fragment-specifiers`) — in the 2024 edition `:expr` also matches
+  `const { }` blocks and `_`, and `:expr_2021` keeps the old meaning; macros
+  assume the main crate unless designed otherwise (`M-MACRO-MAIN-CRATE`).
+- **`cfg_select!` to choose one compile-time branch** (`macro-cfg-select`) —
+  in `std` since Rust 1.95 (*checked*), in place of the `cfg-if` crate or a
+  `#[cfg]` paired with a hand-written `#[cfg(not(...))]`. The first true
+  predicate wins and `_` is the fallback.
 - **Proc macros**: dedicated `proc-macro = true` crate, re-exported from the
   facade, with its own tests (`macro-proc-two-crate`, `M-PROC-IMPL`); build with
   `syn`/`quote`/`proc-macro2` (`macro-proc-syn-quote`); report errors as spanned
   compile errors, never by panicking (`macro-proc-error-spans`); don't produce
   implied or hidden items (`M-PROC-IMPLIED-ITEMS`).
+- **Pin a companion proc-macro crate to the exact version** with `=x.y.z`
+  (`M-MACRO-VERSION-PIN`, `macro-pin-impl-crate`) and publish the two
+  together. Generated code calls into the crate that re-exports the macro, so
+  a version mismatch fails inside macro output. Not for macro libraries used
+  on their own.
 
 ---
 
@@ -905,11 +1069,19 @@ supplement, not replace, them.
   (`obs-levels-filter`).
 - **Libraries emit through the facade and never install a subscriber**
   (`obs-library-facade`).
-- **Log an error once, with its full source chain** (`obs-error-chain`).
+- **Log an error once, with its full source chain** (`obs-error-chain`) —
+  `{:#}` on an `anyhow::Error` prints the chain. `?err` prints the chain only
+  for `anyhow`; for most other error types it shows the outer error alone, so
+  walk `source()`.
 - **Never log secrets or PII** — redact or skip (`obs-no-sensitive-data`,
   `M-LOG-STRUCTURED`).
-- **Telemetry doesn't tank performance** (`M-LOG-OVERHEAD`) — hot loops should
+- **Telemetry doesn't tank performance** (`M-LOG-OVERHEAD`,
+  `obs-log-overhead`) — hot loops should
   avoid telemetry; if unavoidable, keep events lightweight and allocation-free.
+- **Disabled logging costs nothing, including its inputs** (`S-LOG-COST`,
+  extends `M-LOG-OVERHEAD`) — the slow part is often the code that gathers
+  data for a log line, and it must not run when the line is off. A hot
+  `assert!` that is not needed for safety can be a `debug_assert!`.
 
 ---
 
@@ -919,8 +1091,19 @@ supplement, not replace, them.
   early whether the crate is performance-critical, build benchmarks around hot
   paths, profile regularly with CPU *and* allocation insight, document sensitive
   areas. On Windows, set `debug = 1` in `[profile.bench]` for symbols.
-- **Profile before optimizing** (`perf-profile-first`,
-  `anti-premature-optimize`).
+- **Profile before optimizing** (`perf-profile-first`) — under a realistic
+  workload, then change only the measured hot spot and measure again.
+- **Optimize in this order** (`S-PERF-ORDER`) — only hot code is worth it,
+  because optimized code is harder to write and read. The largest gains
+  usually come from the algorithm or the data structure, not from low-level
+  changes. Remove needless work before adding clever work: compute lazily,
+  check the common simple case first, special-case collections of 0, 1 or 2
+  elements where small sizes dominate, put a small cache in front of lookups
+  with high locality. For a hot function there are two moves: make it faster,
+  or call it less.
+- **Optimized code says why it has its shape** (`S-PERF-COMMENT`) — a comment
+  that cites the measurement, such as "99% of the time this vector has 0 or 1
+  elements, so handle those first".
 - **Pick the profiler by the question** (`S-PROFILE-TOOLS`):
   - where CPU time goes: `samply` (macOS, Linux, Windows), `perf` (Linux),
     Instruments (macOS), or `cargo flamegraph`;
@@ -936,7 +1119,8 @@ supplement, not replace, them.
   profile when the shipped binary is stripped (`S-STRIP-RELEASE`). Standard
   library frames stay opaque unless the standard library is rebuilt.
 - **Benchmark with `criterion`** (`test-criterion-bench`) and **`black_box`** so
-  the compiler can't elide the measured work (`perf-black-box-bench`).
+  the compiler can't elide the measured work (`perf-black-box-bench`) —
+  import it from `std::hint`; `criterion::black_box` is deprecated.
 - **A benchmark is an experiment and is easy to get wrong** (`S-BENCH-VALID`):
   - measure workloads that represent real use; microbenchmarks in moderation;
   - compare against a recorded baseline from the same machine and toolchain,
@@ -948,6 +1132,9 @@ supplement, not replace, them.
     it with the result.
 - **Release profile**: LTO (`opt-lto-release`), `codegen-units = 1`
   (`opt-codegen-units`), tuned settings generally (`perf-release-profile`).
+  Do not turn incremental compilation on in CI, and do not read intermediate
+  files out of `target/`: its layout is not a stable interface. Ask Cargo
+  with `--message-format=json`.
 - **Choose fat or thin LTO by build cost** (`S-LTO-BY-SIZE`, refines
   `opt-lto-release`) — `lto = "fat"` gives the smallest, fastest binary and
   costs the most link time; `lto = "thin"` gets most of the benefit in less.
@@ -962,27 +1149,103 @@ supplement, not replace, them.
   variable-level debug info, for less to generate and a smaller target
   directory. A debugger can step but cannot inspect locals; switch back when
   you need one.
+- **Change build settings one at a time, and benchmark each**
+  (`S-BUILD-MEASURED`) — most settings trade compile time, speed, size and
+  debuggability against each other, and the effect depends on the program.
+  Cargo reads profile settings only from the workspace root's `Cargo.toml`;
+  those in a dependency are ignored. `cargo-wizard` proposes a configuration
+  for a stated goal.
+- **`panic = "abort"` when nothing depends on unwinding** (`S-PANIC-ABORT`) —
+  a program that never uses `catch_unwind` can abort on panic for a smaller
+  and possibly slightly faster binary; it still prints a backtrace.
+  Destructors do not run on the way out.
+- **`opt-level = "s"` or `"z"` when size matters more than speed**
+  (`S-OPT-SIZE`) — `"z"` is the more aggressive; `"s"` allows a little more
+  inlining and keeps loop vectorization. Either may cost speed.
+- **A profile between dev and release** (`S-CUSTOM-PROFILE`) — a custom Cargo
+  profile, for when dev builds run too slowly and release builds take too
+  long to make for everyday work.
+- **Use the fastest linker the platform offers** (`S-FAST-LINKER`) — the one
+  build setting with no trade-off, since linking dominates a rebuild after a
+  small change. `lld` is the default on Linux from Rust 1.90; `mold`, and the
+  less mature `wild`, are faster still on Linux. macOS needs nothing: its
+  system linker is fast.
 - **`target-cpu`**: applications target the highest viable value
   (`M-TARGET-CPU`, `opt-target-cpu`) — note this makes binaries
   non-portable across microarchitectures.
 - **`mimalloc` for applications** (`M-MIMALLOC-APPS`) — significant performance
   at no cost.
+- **An alternative allocator is a measured choice** (`S-ALLOCATOR-MEASURED`,
+  `mem-global-allocator`, refines `M-MIMALLOC-APPS`) — only a binary chooses
+  the global allocator, never a library; the gain depends on the program and on how
+  good the platform's own allocator is, and can be large in speed and in
+  memory. It is not free: binary size and compile time usually rise.
+  `tikv-jemallocator` is the other common choice, on Linux and macOS.
 - **PGO** (`opt-pgo-profile`) and **portable SIMD** (`opt-simd-portable`) for
-  paths still bottlenecked after the above.
+  paths still bottlenecked after the above. Sample-based PGO
+  (`-Cprofile-sample-use`, stable since Rust 1.100) takes a profile from
+  `perf` on an ordinary binary and is not interchangeable with an
+  instrumented profile. `std::simd` is still nightly-only. The `algebraic_*`
+  float methods (since Rust 1.98, *checked*) permit the reordering that lets
+  a float reduction vectorize.
+- **`cargo-pgo` for profile-guided builds** (`S-PGO-TOOLING`, extends
+  `opt-pgo-profile`) — it drives PGO, and BOLT, which is similar. Gains of
+  10% or more are reported. A binary that users build with `cargo install`
+  cannot use it.
 - **Inlining**: `#[inline]` for small hot functions (`opt-inline-small`);
   `#[inline(always)]` sparingly and only when profiling proves it
   (`opt-inline-always-rare`); `#[inline(never)]`/`#[cold]` for error and rare
-  paths (`opt-inline-never-cold`, `opt-cold-unlikely`).
+  paths (`opt-inline-never-cold`).
+- **Measure again after adding an inline attribute** (`S-INLINE-MEASURED`,
+  refines `opt-inline-small`, `opt-inline-always-rare`) — the effect is
+  unpredictable: a neighbouring function may stop being inlined, the code may
+  get slower, and cross-crate inlining adds compile time. Inlining is not
+  transitive, so `f` and the `g` it calls each need the attribute. For a
+  large function with one hot call site, write an `#[inline(always)]` version
+  for that site and an `#[inline(never)]` wrapper for the rest. Cachegrind
+  shows whether a function was inlined.
+- **Look at the machine code of small, very hot code** (`S-ASM-CHECK`) —
+  `cargo-show-asm` on a project, Compiler Explorer on a snippet. It is the
+  only way to confirm that a bounds check went away, or that a change such
+  as `iter().copied()` over small values had any effect.
 - **Branch and cache shape**: hint likely branches via code structure
-  (`opt-likely-hint`); write iteration that eliminates bounds checks
+  (`opt-likely-hint`), or mark the rare branch with `std::hint::cold_path()`
+  (*checked*); write iteration that eliminates bounds checks
   (`opt-bounds-check`); organize data for cache-efficient access
   (`opt-cache-friendly`).
+- **Remove a bounds check by telling the compiler the length**
+  (`S-BOUNDS-SAFE`, extends `opt-bounds-check`) — iterate instead of
+  indexing; take a slice before the loop and index the slice; assert the
+  range of an index variable. Bounds checks matter less often than expected.
+  `get_unchecked` is `unsafe` and a last resort (§6).
 - **Iterators**: keep them lazy and collect only when needed
-  (`perf-iter-lazy`); don't collect intermediates (`perf-collect-once`,
-  `anti-collect-intermediate`); avoid `chain` in hot loops
-  (`perf-chain-avoid`).
+  (`perf-iter-lazy`); don't collect intermediates (`perf-collect-once`) —
+  `any`, `find`, `count` and `sum` answer without a collection; avoid `chain`
+  in hot loops, where it adds a branch per item (`perf-chain-avoid`).
+- **Iterators that do not allocate for the caller** (`S-ITER-ALLOC`, extends
+  `perf-collect-once`) — return `impl Iterator<Item = T>` over a `Vec<T>`
+  that the caller will only iterate; `extend` a collection directly instead
+  of collecting and appending; implement `size_hint` or `ExactSizeIterator`
+  on an iterator you write, so `collect` and `extend` can allocate once.
+  `filter_map` may beat `filter` then `map`, and `chunks_exact` beats
+  `chunks`, with `remainder` for the leftover.
+- **Compute a fallback only when it is used** (`S-LAZY-FALLBACK`) —
+  `ok_or`, `unwrap_or` and `map_or` evaluate their argument every time. When
+  it is expensive, use `ok_or_else`, `unwrap_or_else` and `map_or_else`.
 - **Buffer I/O**: `BufReader`/`BufWriter` for many small operations
   (`perf-io-buffering`).
+- **Flush a `BufWriter` explicitly** (`S-IO-FLUSH`) — dropping it flushes
+  too, and discards any error from doing so. This is a correctness rule
+  first: without the call, a failed final write goes unreported.
+- **Lock a standard stream once for repeated writes** (`S-IO-LOCK`) —
+  `println!` locks stdout on every call. Take `stdout().lock()` and write to
+  the guard, and wrap it in a `BufWriter` when there are many writes. The
+  same for stdin and stderr.
+- **Read lines into one reused buffer** (`S-LINES-REUSE`) — `BufRead::lines`
+  allocates a `String` per line. A loop over `read_line` with a single
+  `String`, cleared each time, allocates a handful of times in total; it
+  needs a body that works on `&str`. `read_until` reads raw bytes and skips
+  UTF-8 validation where the input does not need it.
 
 ---
 
@@ -991,34 +1254,61 @@ supplement, not replace, them.
 - **Use static verification** (`M-STATIC-VERIFICATION`) — `cargo fmt --check`
   (`lint-rustfmt-check`) and clippy in CI.
 - **Configure lints at the workspace level** (`lint-workspace-lints`,
-  `M-CARGO-WORKSPACE`).
+  `M-CARGO-WORKSPACE`). A member does not inherit `[workspace.lints]` unless
+  it says `[lints] workspace = true`; Cargo's `missing_lints_inheritance`
+  lint warns about one that forgot (since Rust 1.100, *checked*).
+- **Deny warnings with `build.warnings`, not `RUSTFLAGS=-Dwarnings`**
+  (`lint-build-warnings`) — the Cargo setting (stable since Rust 1.97,
+  *checked*) fails the build on lint warnings from your own packages only.
+  The flag changes the compiler options of every dependency and build
+  script, so a new lint in a dependency or a toolchain breaks the build, and
+  it invalidates shared caches.
+- **Configure Cargo's own lints in `[lints.cargo]`** (`lint-cargo-lints`) —
+  since Rust 1.100 `cargo::unused_dependencies` reports a declared dependency
+  that nothing uses, which used to need an external tool. *Checked*: set to
+  `deny`, `cargo check` fails naming the dependency.
 - **Compiler lints** to enable (`M-STATIC-VERIFICATION`):
   `ambiguous_negative_literals`, `missing_debug_implementations`,
   `redundant_imports`, `redundant_lifetimes`, `trivial_numeric_casts`,
-  `unsafe_op_in_unsafe_fn`, `unused_lifetimes`.
-- **Clippy groups** (`M-STATIC-VERIFICATION`): deny `correctness`
-  (`lint-deny-correctness` — `#![deny(clippy::correctness)]`); warn on
-  `style` (`lint-warn-style`), `complexity` (`lint-warn-complexity`), `perf`
-  (`lint-warn-perf`), and `suspicious` (`lint-warn-suspicious`). Enable
+  `unused_lifetimes`.
+- **Clippy groups** (`M-STATIC-VERIFICATION`, `lint-clippy-groups`): keep the
+  five default groups on, `correctness` at deny and `suspicious`, `style`,
+  `complexity` and `perf` at warn, written once in `[lints.clippy]` with
+  `priority = -1` so a single lint can override its group. Enable
   `pedantic` and `nursery` **selectively**, not wholesale
   (`lint-pedantic-selective`, `lint-clippy-nursery-selected`);
   `clippy::cargo` for published crates (`lint-cargo-metadata`).
 - **Clippy restriction lints** worth enabling (`M-STATIC-VERIFICATION`):
   `allow_attributes_without_reason`, `clone_on_ref_ptr`,
-  `undocumented_unsafe_blocks`, `unnecessary_safety_comment`.
+  `undocumented_unsafe_blocks`, `unnecessary_safety_comment`; and from
+  `nursery`, `too_long_first_doc_paragraph`, which enforces
+  `M-FIRST-DOC-SENTENCE`.
 - **The panic rules are enforced by lints, not by review**
   (`S-LINT-PANIC-FAMILY`, enforces `err-no-unwrap-prod`,
-  `err-expect-bugs-only`, `anti-panic-expected`, `anti-index-over-iter`) —
+  `err-expect-bugs-only`, `err-result-over-panic`, `perf-iter-over-index`) —
   warn on `clippy::unwrap_used`, `clippy::expect_used`, `clippy::panic` and
   `clippy::indexing_slicing` for the workspace, and permit them where a panic
   is the contract with `#[expect(..., reason = "...")]`: on a test module, or
   on one `expect` whose message says why it cannot fire.
-- **Prefer `#[expect]` over `#[allow]`** (`M-LINT-OVERRIDE-EXPECT`) so stale
-  suppressions surface instead of lingering.
+- **Prefer `#[expect]` over `#[allow]`** (`M-LINT-OVERRIDE-EXPECT`,
+  `lint-expect-over-allow`) so stale suppressions surface instead of
+  lingering. Keep `#[allow]` for generated code and macro output, where a
+  lint may fire in some expansions only.
+- **Follow Clippy's `perf` lints everywhere, not only in hot code**
+  (`S-CLIPPY-PERF`, extends `lint-clippy-groups`) — their suggestions are usually
+  the simpler and more idiomatic form as well. Some style lints help speed
+  too: `ptr_arg` turns `&Vec<T>` parameters into slices, with less
+  indirection.
+- **Ban a type you have replaced** (`S-DISALLOWED-TYPES`) — once a project
+  standardises on an alternative, such as a faster hash map or another
+  `Mutex`, list the standard type under `disallowed-types` in `clippy.toml`.
+  Otherwise the original comes back by accident.
 - **Warn on missing docs** for public items (`lint-missing-docs`); **require
   documentation on unsafe blocks** (`lint-unsafe-doc`).
 - **Enable `unexpected_cfgs`** and declare known cfgs to catch feature-gate
   typos (`lint-cfg-check`).
+- **`rustfmt` takes the edition from `Cargo.toml`** (`lint-rustfmt-check`);
+  `rustfmt.toml` needs no `edition` key when run through `cargo fmt`.
 
 ---
 
@@ -1031,15 +1321,22 @@ supplement, not replace, them.
 - **Descriptive test names** explaining what's tested
   (`test-descriptive-names`); **Arrange/Act/Assert** structure
   (`test-arrange-act-assert`).
-- **Tests do not assert ground truth** (`M-TAUTOLOGICAL-TESTS`) — a test that
-  restates the implementation or asserts a value against itself adds noise, not
-  value.
+- **Tests do not assert ground truth** (`M-TAUTOLOGICAL-TESTS`,
+  `test-no-tautological`) — a test that restates the implementation or
+  asserts a value against itself adds noise, not value. Assert something
+  that could be wrong: a hand-computed example, a relation between values,
+  an invariant.
 - **`#[tokio::test]`** for async tests (`test-tokio-async`);
   **`#[should_panic]`** where panicking is the contract (`test-should-panic`).
 - **Traits for dependencies** to enable mocking (`test-mock-traits`),
   with `mockall` when hand-written mocks get unwieldy
-  (`test-mockall-mocking`).
-- **RAII (`Drop`) fixtures** for automatic cleanup (`test-fixture-raii`).
+  (`test-mockall-mocking`). A trait with a native `async fn` cannot be a
+  `dyn` object, so keep the generic parameter for async dependencies. Gate
+  `#[automock]` with `cfg_attr(test, ...)` so release builds do not need the
+  crate.
+- **RAII (`Drop`) fixtures** for automatic cleanup (`test-fixture-raii`);
+  `std::mem::DropGuard` for a throwaway guard, `tempfile` for files and
+  directories, which also keeps parallel tests apart.
 - **Property-based testing with `proptest`** (`test-proptest-properties`);
   **`loom`** to exhaustively test lock-free/concurrent code
   (`test-loom-concurrency`); **snapshot testing with `insta`** for complex or
@@ -1085,8 +1382,10 @@ supplement, not replace, them.
 - **Check that a proof can fail** (`S-PROOF-NOT-VACUOUS`) — when adding a
   harness, break the code once and confirm the proof fails. An assumption
   that excludes every input makes any assertion pass.
-- **Test utilities are feature gated** (`M-TEST-UTIL`) so production builds
-  can't bypass safety checks.
+- **Test utilities are feature gated** (`M-TEST-UTIL`,
+  `test-utils-feature-gated`) so production builds can't bypass safety
+  checks: one additive feature named `test-util`, which downstream crates
+  enable from their `dev-dependencies`.
 - **Regression discipline**: every bug fix gets a test that fails on the old
   code. Never weaken an assertion to make a fix pass — a changed assertion
   should be *stronger* or reflect a deliberately changed contract.
@@ -1105,9 +1404,15 @@ supplement, not replace, them.
   panic (`doc-panics-section`), `# Safety` for `unsafe fn`
   (`doc-safety-section`), `# Examples` for runnable code
   (`doc-examples-section`). Errors/panics documentation applies to trait methods
-  whose impls are allowed to fail or panic.
+  whose impls are allowed to fail or panic. Since Rust 1.99 `#[doc(cfg(...))]`
+  only adds the availability badge and no longer decides whether a doctest
+  runs; gate the example with a real `#[cfg]`.
 - **First sentence is one line, ~15 words**, independently skimmable
-  (`M-FIRST-DOC-SENTENCE`).
+  (`M-FIRST-DOC-SENTENCE`, `doc-first-sentence`).
+- **`#[doc(alias = "...")]` for the name a user will search for**
+  (`doc-alias-suggestions`) — rustdoc search finds the item under it, and
+  since Rust 1.99 the compiler suggests the item when a call to the alias
+  fails. Add the names people really bring from similar APIs.
 - **All items have a rustdoc example** (`C-EXAMPLE`) — applied within reason; a
   link to a related item's example can suffice. **An example shows *why* you'd
   use the item, not mechanically *how* to call it** — `hello.clone();` is a bad
@@ -1125,8 +1430,7 @@ supplement, not replace, them.
   /// ```
   ```
 - **Prose contains hyperlinks** (`C-LINK`, RFC 1574 "link all the things") —
-  use intra-doc links to connect types and functions (`doc-intra-links`,
-  `doc-link-types`).
+  use intra-doc links to connect types and functions (`doc-intra-links`).
 - **Mark `pub use` items `#[doc(inline)]`** so re-exports read as siblings
   (`M-DOC-INLINE`).
 - **Rustdoc hides unhelpful implementation details** (`C-HIDDEN`) — e.g. a
@@ -1156,7 +1460,9 @@ supplement, not replace, them.
 - **Common settings come from the workspace `Cargo.toml`**
   (`M-CARGO-WORKSPACE`); **the workspace lists and versions all crates**
   (`M-CRATES-IN-WORKSPACE`); **use workspace dependency inheritance**
-  (`proj-workspace-deps`) — `dep = { workspace = true }`.
+  (`proj-workspace-deps`) — `dep = { workspace = true }`. `optional` is set
+  in the member, not in `[workspace.dependencies]`; `[workspace.package]`
+  shares version, edition and licence the same way.
 - **All crates are siblings in one folder** (`M-CRATES-FLAT-FOLDER`);
   **workspaces for large projects** (`proj-workspace-large`), **flat layout for
   small ones** (`proj-flat-small`).
@@ -1165,14 +1471,18 @@ supplement, not replace, them.
   (`M-BALANCED-MODULES`).
 - **Organize modules by feature, not type** (`proj-mod-by-feature`); **`mod.rs`
   for multi-file modules** (`proj-mod-rs-dir`).
-- **Keep `main.rs` minimal, logic in `lib.rs`** (`proj-lib-main-split`);
+- **Keep `main.rs` minimal, logic in `lib.rs`** (`proj-lib-main-split`) —
+  nothing can use a binary crate's `pub` items, and the allow-by-default
+  `dead_code_pub_in_binary` lint (since Rust 1.97) reports the unused ones;
   **multiple binaries in `src/bin/`** (`proj-bin-dir`).
 - **Visibility**: `pub(crate)` for internal APIs (`proj-pub-crate-internal`),
   `pub(super)` for parent-only (`proj-pub-super-parent`), targeted `pub use`
   for the public surface (`proj-pub-use-reexport`).
 - **New crates target the latest edition** (`M-LATEST-EDITION`); **MSRV is
   declared and conservatively updated** (`M-MSRV`, `proj-msrv-declare` —
-  `rust-version` in `Cargo.toml`, tested in CI).
+  `rust-version` in `Cargo.toml`, tested in CI). With `resolver = "3"`,
+  `cargo add` and `cargo update` pick the newest dependency versions that
+  fit it.
 - **Pin the build toolchain in the repository** (`S-TOOLCHAIN-PIN`) — a
   `rust-toolchain.toml` naming the exact release and the components the
   checks use (`clippy`, `rustfmt`), so every developer and CI build with the
@@ -1183,7 +1493,8 @@ supplement, not replace, them.
   compiler, Kani among them, refuse a package whose `rust-version` is newer
   than theirs. A patch-level `rust-version` such as `1.100.1` locked Kani's
   `1.100.0` toolchain out; the minor version `1.100` did not.
-- **Resolve only crate versions that have aged** (`S-PUBLISH-AGE`) — in
+- **Resolve only crate versions that have aged** (`S-PUBLISH-AGE`,
+  `proj-dependency-cooldown`) — in
   `.cargo/config.toml`:
   ```toml
   [registry]
@@ -1215,6 +1526,17 @@ supplement, not replace, them.
   dual `MIT OR Apache-2.0` is the Rust-ecosystem default for maximum
   compatibility; a permissively-licensed crate should generally only depend on
   permissively-licensed crates.
+- **Find what makes the build slow before restructuring it**
+  (`S-COMPILE-TIMINGS`) — `cargo build --timings` charts every crate's build
+  and shows a large crate that holds up the rest; `cargo llvm-lines` ranks
+  functions by the LLVM IR they generate, where generic functions lead;
+  `-Zmacro-stats` on nightly measures the code each macro emits, and
+  `cargo-expand` shows it.
+- **Keep the body of a generic function out of the generic part**
+  (`S-GENERIC-INNER`) — a generic function is compiled once per set of type
+  arguments. Convert the argument, then call a non-generic inner function
+  that holds the body, as `std::fs::read` does with `AsRef<Path>`. It reduces
+  compile time and binary size.
 
 ---
 
@@ -1237,29 +1559,35 @@ A fast pre-commit scan; each is the negative form of a rule above.
 
 | Anti-pattern | Rule | See |
 |---|---|---|
-| Cloning where borrowing works | `anti-clone-excessive` | §2 |
-| Collecting intermediate iterators | `anti-collect-intermediate` | §14 |
-| Silently ignoring errors | `anti-empty-catch` | §5.2 |
-| `expect()` for recoverable errors | `anti-expect-lazy` | §5.2 |
-| `format!` in hot paths | `anti-format-hot-path` | §8.1 |
-| Indexing where iterators work | `anti-index-over-iter` | §2 |
-| Locks held across `.await` | `anti-lock-across-await` | §9.2 |
+| Cloning where borrowing works | `own-borrow-over-clone` | §2 |
+| `&String` or `&Vec<T>` where `&str` or `&[T]` works | `own-slice-over-vec` | §2 |
+| Indexing where iterators work | `perf-iter-over-index` | §2 |
+| Strings where enums/newtypes belong | `type-no-stringly` | §3.3 |
+| `Box<dyn Trait>` where `impl Trait` works | `trait-dyn-vs-generic` | §3.6 |
 | Over-abstraction with excessive generics | `anti-over-abstraction` | §3.6 |
-| Panicking on expected/recoverable errors | `anti-panic-expected` | §5.3 |
-| Optimizing before profiling | `anti-premature-optimize` | §14 |
-| `&String` where `&str` works | `anti-string-for-str` | §2 |
-| Strings where enums/newtypes belong | `anti-stringly-typed` | §3.3 |
-| `Box<dyn Trait>` where `impl Trait` works | `anti-type-erasure` | §3.6 |
-| `.unwrap()` in production code | `anti-unwrap-abuse` | §5.2 |
-| `&Vec<T>` where `&[T]` works | `anti-vec-for-slice` | §2 |
+| Silently ignoring errors | `anti-empty-catch` | §5.2 |
+| `.unwrap()` in production code | `err-no-unwrap-prod` | §5.2 |
+| `expect()` for recoverable errors | `err-expect-bugs-only` | §5.2 |
+| Panicking on expected/recoverable errors | `err-result-over-panic` | §5.2 |
+| `format!` in hot paths | `mem-write-over-format` | §8.1 |
+| Locks held across `.await` | `async-no-lock-await` | §9.2 |
+| Copying data out of an `Arc` before `.await` | `async-clone-before-await` | §9.2 |
+| Optimizing before profiling | `perf-profile-first` | §14 |
+| Collecting intermediate iterators | `perf-collect-once` | §14 |
+| `RUSTFLAGS=-Dwarnings` in CI | `lint-build-warnings` | §15 |
+| A test that restates the code under test | `test-no-tautological` | §16 |
+
+Upstream rust-skills folded most of its `anti-*` rules into the rule that
+states the behaviour wanted; the table cites those.
 
 ---
 
 ## Appendix: rule coverage
 
 Every upstream rule is represented above — verified mechanically by diffing
-every rule ID in each upstream repo against the IDs cited in this file:
-**55/55** `C-*`, **89/89** `M-*`, **265/265** rust-skills. (The one apparent
+every rule ID in each upstream repo against the IDs cited in this file, in
+both directions, so a rule removed upstream is not still cited here:
+**55/55** `C-*`, **90/90** `M-*`, **268/268** rust-skills. (The one apparent
 exception, `C-HTML-ROOT`, is a dangling link in upstream's own
 `checklist.md` — no such section exists in the api-guidelines source, so
 there is no rule to carry over.)
@@ -1271,23 +1599,30 @@ Counts by source:
   (§1.2, §3.1, §3.4–3.5), Flexibility 4 (§2, §3.6, §4), Type safety 4 (§3.3–3.4),
   Dependability 3 (§5.4, §15/§3.3), Debuggability 2 (§3.1), Future-proofing 4
   (§3.7), Necessities 2 (§18).
-- **microsoft/rust-guidelines** — 78 `M-*` rules: Universal 11, Apps 3, AI 5
+- **microsoft/rust-guidelines** — 90 `M-*` rules: Universal 11, Apps 3, AI 5
   (§19), Correctness 7 (§5.3, §6), Docs 4 (§17), FFI 3 (§7), Libs/Building 3,
-  Libs/Interop 7, Libs/Resilience 9, Libs/UX 14, Macros 7 (§12), Performance 11
+  Libs/Interop 7, Libs/Resilience 9, Libs/UX 14, Macros 8 (§12), Performance 11
   (§8–9, §13–14), Project 5 (§18). (The Safety category upstream contains only a
   README, no rules.)
-- **rust-skills** — 265 rules across 26 prefixes: `own` 12 (§2), `err` 12 (§5),
-  `mem` 17 (§8.1), `unsafe` 7 (§6), `api` 17 (§3), `async` 18 (§9.2), `conc` 4
-  (§9.1), `opt` 12 (§14), `num` 5 (§10.1), `type` 13 (§3.3), `trait` 6 (§4),
+- **rust-skills** — 268 rules across 26 prefixes: `own` 12 (§2), `err` 11 (§5),
+  `mem` 20 (§8.1), `unsafe` 8 (§6), `api` 23 (§3), `async` 20 (§9.2), `conc` 4
+  (§9.1), `opt` 11 (§14), `num` 5 (§10.1), `type` 13 (§3.3), `trait` 6 (§4),
   `conv` 3 (§3.2), `const` 4 (§10.2), `serde` 8 (§11), `pat` 5 (§10.4), `macro`
-  8 (§12), `closure` 5 (§10.3), `coll` 4 (§8.2), `name` 16 (§1), `test` 15
-  (§16), `doc` 12 (§17), `obs` 7 (§13), `perf` 13 (§14), `proj` 14 (§18), `lint`
-  13 (§15), `anti` 15 (§20).
+  10 (§12), `closure` 5 (§10.3), `coll` 4 (§8.2), `name` 16 (§1), `test` 17
+  (§16), `doc` 13 (§17), `obs` 8 (§13), `perf` 13 (§14), `proj` 15 (§18), `lint`
+  12 (§15), `anti` 2 (§20).
 
-**Local additions** — 26 `S-*` rules, listed with their sources under
-"Local additions" at the top: errors 2 (§5.1), FFI 1 (§7), concurrency 3
-(§9), performance 6 (§14), linting 1 (§15), testing 8 (§16), project 5 (§18).
-They are not part of any upstream collection.
+Since the previous comparison rust-skills added 25 rules, 18 of them its own
+restatements of Microsoft guidelines this file already carried, and removed
+22: 17 folded into the rule stating the wanted behaviour, 5 clippy-group
+rules folded into `lint-clippy-groups`. microsoft/rust-guidelines added
+`M-MACRO-VERSION-PIN`.
+
+**Local additions** — 57 `S-*` rules, listed with their sources under
+"Local additions" at the top: errors 2 (§5.1), FFI 1 (§7), memory and
+collections 7 (§8), concurrency 5 (§9), observability 1 (§13), performance
+23 (§14), linting 3 (§15), testing 8 (§16), project 7 (§18). They are not
+part of any upstream collection.
 
 When a situation isn't covered here, consult the upstream source directly
 (sources table at the top) rather than guessing — all three evolve.
